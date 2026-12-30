@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta name="color-scheme" content="light dark">
+<title>AI Exam - Beni-Suef National University - previous year, revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: a graded exam paper turned into a study sheet. Ruled rules like the printed paper,
+   bubble-sheet letters for the options, ballpoint-blue ink for the one accent. */
+:root{
+  --bg:#eef1ef; --surface:#fdfdfc; --ink:#14202b; --muted:#56616d; --line:#d3d9de;
+  --accent:#2347b5; --accent-soft:#e7edfb;
+  --good:#17703f; --good-soft:#e2f2e9; --bad:#b1261b; --bad-soft:#fbe6e3;
+  --font-ar:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --font-en:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-hyv-theme="light"]){
+    --bg:#0e141b; --surface:#151d27; --ink:#e8edf3; --muted:#9ba6b2; --line:#2a3440;
+    --accent:#8fb0ff; --accent-soft:#1b2944;
+    --good:#62d69c; --good-soft:#15322a; --bad:#ff8d83; --bad-soft:#3a1e1e;
+  }
+}
+:root[data-hyv-theme="dark"]{
+  --bg:#0e141b; --surface:#151d27; --ink:#e8edf3; --muted:#9ba6b2; --line:#2a3440;
+  --accent:#8fb0ff; --accent-soft:#1b2944;
+  --good:#62d69c; --good-soft:#15322a; --bad:#ff8d83; --bad-soft:#3a1e1e;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-ar)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.en{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+
+/* Masthead: the printed paper's header, ruled underneath */
+.mast{border-bottom:2px solid var(--ink);padding:4px 0 16px;margin-bottom:16px}
+.eyebrow{margin:0;font:500 13px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);direction:ltr;text-align:left}
+h1{margin:8px 0 8px;font:700 28px/1.2 var(--font-en);direction:ltr;text-align:left;text-wrap:balance}
+.lead{margin:0;color:var(--muted)}
+
+/* Control panel: progress, score, mode, search, topic chips */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.prog{height:10px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin:0}
+.stats span{color:var(--muted)}
+.stats b{font:600 20px var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.stats .good b{color:var(--good)}
+.stats .bad b{color:var(--bad)}
+.modes{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.switch{display:flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.track{position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--line);transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked="true"] .track{background:var(--accent)}
+.switch[aria-checked="true"] .track::after{transform:translateX(22px)}
+.hint{margin:0;font-size:16px;color:var(--muted)}
+.ghost{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.search{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.search:focus,.opt:focus-visible,.chip:focus-visible,.switch:focus-visible,.ghost:focus-visible,.again:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);cursor:pointer;font:500 16px/1.2 var(--font-en);direction:ltr}
+.chip small{font:500 13px var(--font-mono);opacity:.7;margin-inline-start:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.count{margin:14px 0 0;color:var(--muted);font-size:16px}
+
+/* Question cards: one object each, all sharing the same edges and padding */
+.list{display:grid;gap:14px;margin-top:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:12px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.qno{font:600 14px var(--font-mono);color:var(--accent);letter-spacing:.04em;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.tag{font:500 13px/1.4 var(--font-en);color:var(--muted);direction:ltr}
+.flag{font:700 14px/1.4 var(--font-ar);color:var(--bad);background:var(--bad-soft);padding:2px 8px;border-radius:6px}
+.qbody{direction:ltr;text-align:left;min-width:0}
+.pre{margin:0 0 10px;font:400 16px/1.5 var(--font-en);color:var(--muted)}
+.qtext{margin:0 0 12px;font:500 18px/1.5 var(--font-en);text-wrap:pretty}
+.ctx{margin:0 0 12px;overflow-x:auto}
+.kt{border-collapse:collapse;font:500 15px/1.4 var(--font-mono);min-width:100%}
+.kt caption{caption-side:top;text-align:left;font:500 14px var(--font-en);color:var(--muted);padding:0 0 6px}
+.kt th,.kt td{border:1px solid var(--line);padding:6px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.kt th{background:var(--accent-soft);font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:left;font:400 16px/1.4 var(--font-en);cursor:pointer}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opt.missing{border-style:dashed;color:var(--muted);cursor:default;font-family:var(--font-ar)}
+.bub{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--accent);border-radius:50%;font:600 14px var(--font-mono);color:var(--accent)}
+.opt .otext{min-width:0;overflow-wrap:anywhere}
+.opt.is-right{background:var(--good-soft);border-color:var(--good)}
+.opt.is-right .bub{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.is-wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.is-wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.show-all .opt[data-ok="1"]{background:var(--good-soft);border-color:var(--good)}
+.show-all .opt[data-ok="1"] .bub{background:var(--good);border-color:var(--good);color:var(--surface)}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);text-align:start}
+.verdict{margin:0 0 4px;font-weight:700}
+.verdict:empty{display:none}
+.verdict.good{color:var(--good)}
+.verdict.bad{color:var(--bad)}
+.ans{margin:0 0 6px}
+.ex{margin:0;line-height:1.7}
+.again{margin-top:10px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+
+.empty{margin-top:14px;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.note{margin-top:28px;padding:16px;border:1px dashed var(--muted);border-radius:12px;background:var(--surface)}
+.note h2{margin:0 0 6px;font:700 20px/1.3 var(--font-ar)}
+.note ul{margin:0;padding-inline-start:22px}
+.note li{margin:8px 0}
+
+@media (min-width:640px){
+  h1{font-size:40px}
+  .opts{grid-template-columns:1fr 1fr}
+  .q{padding:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Beni-Suef National University &middot; Dr. Noha Yehia</p>
+  <h1>AI Exam - Beni-Suef National University - previous year, revision</h1>
+  <p class="lead">امتحان السنة اللي فاتت، بالأسئلة اللي اتبعتت من الصور. اختار إجابتك الأول وبعدين هتشوف الصح والغلط والشرح.</p>
+</header>
+
+<section class="panel" aria-label="Progress and controls">
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <p class="stats">
+    <span>جاوبت <b id="pn">0</b> من <b id="pt">45</b></span>
+    <span class="good">صح <b id="sc">0</b></span>
+    <span class="bad">غلط <b id="wr">0</b></span>
+  </p>
+  <div class="modes">
+    <button type="button" class="switch" id="sw" role="switch" aria-checked="false">
+      <span class="track" aria-hidden="true"></span>
+      <span>إظهار كل الإجابات</span>
+    </button>
+    <button type="button" class="ghost" id="reset">ابدأ من الأول</button>
+  </div>
+  <p class="hint" id="hint">الوضع الافتراضي: الإجابات مخفية. اضغط على اختيار عشان تعرف هل صح ولا غلط.</p>
+  <input class="search" id="search" type="search" placeholder="ابحث، زي kNN أو Stack" aria-label="ابحث في الأسئلة">
+  <div class="chips" id="chips" role="group" aria-label="المواضيع"></div>
+  <p class="count">الأسئلة الظاهرة: <b id="cnt">45</b></p>
+</section>
+
+<section class="list" id="list" aria-live="polite"></section>
+<p class="empty" id="empty" hidden>مفيش سؤال بالكلمة دي. امسح البحث أو اختار موضوع تاني.</p>
+
+<section class="note" aria-label="Missing questions">
+  <h2>الأسئلة الناقصة أو اللي مش واضحة</h2>
+  <ul>
+    <li>سؤال 33: مش ظاهر في أي صورة (بين سؤال 32 وسؤال 34)، فمعملتلوش كارت.</li>
+    <li>سؤال 47 لـ 50، وصفحات 4 و5 و6 من الامتحان: ما اتبعتوش. لو بعتهم هنضيفهم للموقع.</li>
+    <li>سؤال 29 و30: الاختيار d مغطي بالقلم في الصورة، فالسؤال ناقص في الصورة. سؤال 30 إجابته Ordinal، وده مكتوب كامل في سؤال 34.</li>
+    <li>سؤال 11 و12: آخر كلمة في بعض الاختيارات مقطوعة من طرف الصورة. قريتها Mutation وindividuals.</li>
+    <li>أسئلة 30 و31 و32 متكررة في الورقة مع 34 و35 و36. عرضتها زي ما هي.</li>
+    <li>علامات القلم على بعض الاختيارات اتجاهلتها، والإجابات اتحسبت من المادة نفسها.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+var TOPICS={agents:'Agents & Search',ga:'Hill climbing & Genetic',logic:'Logic',ml:'Machine learning',knn:'kNN',eval:'Evaluation metrics'};
+var L='abcd';
+var KT='<table class="kt"><thead><tr><th>Study Hours</th><th>GPA</th><th>Grade</th></tr></thead><tbody><tr><td>2</td><td>2.4</td><td>C</td></tr><tr><td>6</td><td>3.0</td><td>B</td></tr><tr><td>10</td><td>3.6</td><td>A</td></tr><tr><td>9</td><td>2.8</td><td>B</td></tr><tr><td>7</td><td>3.3</td><td>A</td></tr></tbody></table>';
+var PRE37='<p class="pre">Consider the following 5 students rated on two parameters (Study Hours per week and GPA). A new student S has Study Hours = 8 and GPA = 3.2. Answer questions (37-42).</p><div class="ctx">'+KT+'</div>';
+var CM='<div class="ctx"><table class="kt"><caption>Confusion matrix: rows = actual, columns = predicted</caption><thead><tr><th></th><th>Predicted Malignant</th><th>Predicted Benign</th></tr></thead><tbody><tr><th>Actual Malignant</th><td>8</td><td>2</td></tr><tr><th>Actual Benign</th><td>3</td><td>17</td></tr></tbody></table></div>';
+var MISS='ناقص في الصورة';
+var SEEN34='الإجابة الصح: <span class="en" dir="ltr">Ordinal</span>. الاختيار d مش ظاهر في الصورة، بس نفس السؤال كامل في سؤال 34.';
+var Q=[
+{n:1,t:'agents',q:'______ are observations that allow the agent to infer the world state.',o:['Performance measure','Actuators','Environment','Sensors'],a:3,
+ ex:'الـ Sensors هي اللي بتدي الـ agent المعلومات (percepts) عن العالم اللي حواليه. الـ Actuators بتنفذ الأفعال، والـ Performance measure بتقيس هو نجح ولا لأ.'},
+{n:2,t:'agents',q:'Which of the following is a dynamic environment?',o:['chess','taxi driver','spam filter','tic-tac-toe'],a:1,
+ ex:'الـ taxi driver بيئة dynamic: الدنيا بتتغير وانت ماشي (عربيات وإشارات وناس) ومش بتستنى لما تفكر. الشطرنج والـ tic-tac-toe بيئة static بالشكل الكلاسيكي.'},
+{n:3,t:'agents',q:'Which of the following search algorithms is an example of uninformed search?',o:['A* search','Best-First Search','Depth First search','Greedy best first Search'],a:2,
+ ex:'الـ uninformed search معندهوش أي معلومة عن قرب الهدف. الـ Depth First search بيغطس في عمق كل فرع من غير ما يعرف. الـ A* والـ Best-First والـ Greedy كلهم informed لأنهم بيستخدموا heuristic.'},
+{n:4,t:'agents',q:'Which data structures is used to implement Depth-First search?',o:['Stack','Queue','heap','All of them'],a:0,
+ ex:'الـ DFS بيتنفذ بالـ stack (آخر حاجة اتضافت بتتفتح الأول، LIFO). الـ Queue بتاعة الـ BFS.'},
+{n:5,t:'ga',q:'In hill climbing, a state is a local maximum if:',o:['It has at least one neighbor with a higher value','It has no neighbor with a higher value','It has no neighbor with a lower value','It is the first state visited'],a:1,
+ ex:'الـ local maximum يعني الـ state أحسن من كل جيرانه، يعني مفيش جار أعلى منه. ممكن يكون مش أعلى نقطة في الكل، وده سبب إن الـ hill climbing ممكن يقف هناك.'},
+{n:6,t:'ga',q:'A plateau in hill climbing is:',o:['A state that is worse than all neighbors','The highest point globally among all neighbors','A guaranteed sign of a local maximum','A flat area where neighbor states have the same evaluation'],a:3,
+ ex:'الـ plateau مساحة مسطحة كل الـ states فيها ليها نفس الـ evaluation، فالـ hill climbing مش عارف يطلع منين وممكن يتوه.'},
+{n:7,t:'ga',q:'In genetic algorithms, Roulette Wheel algorithm is used to perform the ______ operation.',o:['encoding','selection','evaluation','crossover'],a:1,
+ ex:'الـ Roulette Wheel بيختار الآباء بالاحتمال: كل فرد ليه قطاعة في العجلة بقدر الـ fitness بتاعه. ده اسمه selection.'},
+{n:8,t:'ga',q:"______ is the genetic operator that introduces random changes in an individual's genetic material.",o:['Mutation','Crossover','Elitism','Selection'],a:0,
+ ex:'الـ mutation بيغير جين أو أكتر بشكل عشوائي عشان يزود التنوع. الـ crossover بيدمج جينات من أبوين، والـ Elitism مش operator بيغير الجينات.'},
+{n:9,t:'ga',q:'______ is the genetic operator that combines genetic material from two parents to create offspring.',o:['Mutation','Cross-over','Encoding','selection'],a:1,
+ ex:'الـ crossover بياخد جزء من كروموسوم الأب وجزء من الأم ويعمل ابن جديد، يعني بيدمج الـ genetic material من اتنين.'},
+{n:10,t:'ga',q:'A fitness function is used to:',o:['Encode chromosomes into bits','Determine how good a solution/individual is','Decide the population size','Choose the crossover point only'],a:1,
+ ex:'الـ fitness function بتدي score للحل يقول هو كويس قد إيه، والـ selection بيستخدم الـ score ده عشان يختار الأحسن.'},
+{n:11,t:'ga',q:'Which is a correct order of main GA steps (typical loop)?',o:['Mutation → Selection → Fitness → Crossover','Crossover → Fitness → Mutation → Selection','Selection → Mutation → Crossover → Fitness','Fitness → Selection → Crossover → Mutation'],a:3,
+ ex:'اللوب الأساسي: نحسب الـ fitness لكل فرد، نختار الآباء (selection)، نعمل crossover، ونعمل mutation، وبعدين الجيل الجديد يتكرر.'},
+{n:12,t:'ga',q:'Elitism means:',o:['Keeping the best individuals unchanged','Only the best individuals reproduce','Mutating the best individual every time','Doing crossover only on low-fitness individuals'],a:0,
+ ex:'الـ Elitism يعني نحافظ على أحسن الأفراد ونحطهم في الجيل الجديد من غير ما نغيرهم، عشان ما نخسرش أحسن حل وصلنا له.'},
+{n:13,t:'logic',q:'A sentence is ______ if and only if it is true in every possible interpretation.',o:['Statisfiable','Unstatisfiable','Valid','Invalid'],a:2,
+ ex:'الـ Valid sentence صح في كل الـ interpretations (زي A ∨ ¬A). الـ Satisfiable صح في بعضها، والـ Unsatisfiable مفيش interpretation بتخليها صح.'},
+{n:14,t:'logic',q:'Given two logical variables A and B. The expression (A ∨ ¬A) is:',o:['valid','invalid','unsatisfiable','None of the mentioned'],a:0,
+ ex:'لو A صح، الجملة صح. ولو A غلط، ¬A صح والجملة صح. يعني دايماً صح، وده valid (tautology).'},
+{n:15,t:'logic',q:'The expression (A ∧ ¬A) is:',o:['Valid','invalid','unsatisfiable','None of the mentioned'],a:2,
+ ex:'A ∧ ¬A لازم A يبقى صح و¬A يبقى صح في نفس الوقت، وده مستحيل. فالجملة unsatisfiable (contradiction).'},
+{n:16,t:'logic',q:'What does the set {A, B} entail?',o:['B','A ∧ B','A ∨ B','All of the mentioned'],a:3,
+ ex:'المجموعة {A, B} معناها إن A وB الاتنين صح. عشان كده B صح، و A ∧ B صح، و A ∨ B صح. يعني الكل بيتعمل entail.'},
+{n:17,t:'logic',q:'What does the set {A ⇒ B} entail?',o:['B','A ∧ B','A ∨ ¬A','None of the mentioned'],a:2,
+ ex:'A ⇒ B صح في 3 حالات. في حالة A=F و B=F، B غلط و A ∧ B غلط. بس A ∨ ¬A دايماً صح، فهي بتتعمل entail من أي مجموعة.'},
+{n:18,t:'logic',q:'What does the set {A ∨ ¬A} entail?',o:['B','A ∧ B','A ∨ B','None of the mentioned'],a:3,
+ ex:'A ∨ ¬A دايماً صح، بس مش بتجبر B ولا A ∧ B ولا A ∨ B. مثلاً لو A=F و B=F: A ∨ ¬A صح، لكن A ∨ B غلط.'},
+{n:19,t:'ml',q:'______ are the input variables or attributes used by the model to make predictions.',o:['Features','Labels','Models','Training set'],a:0,
+ ex:'الـ features هي المدخلات اللي الموديل بيبص عليها عشان يتوقع، زي Study Hours. الـ labels هي الإجابة الصح اللي بنتوقعها.'},
+{n:20,t:'ml',q:"______ is a subset of the data used to evaluate the model's final performance.",o:['Features','Training set','Testing set','Measure matrix'],a:2,
+ ex:'الـ testing set جزء من الداتا بيتعمل عليه التقييم النهائي للموديل، ومابيتدرّبش عليه. الـ training set هو اللي الموديل بيتعلم منه.'},
+{n:21,t:'ml',q:'To predict continuous values, ______ can be used as a machine learning model.',o:['Classification','Regression','Clustering','None of the mentioned'],a:1,
+ ex:'الـ Regression بتتوقع أرقام متصلة (continuous) زي السعر أو الحرارة. الـ Classification بتتوقع فئات، والـ Clustering بتجمع من غير labels.'},
+{n:22,t:'ml',q:'Which of the following types of machine learning requires labeled data to train the model?',o:['Unsupervised','Reinforcement','Supervised','Semi-supervised'],a:2,
+ ex:'الـ Supervised learning محتاج labeled data، يعني كل مثال معاه الإجابة الصح عشان الموديل يتعلم منها.'},
+{n:23,t:'ml',q:'Teaching the model to recognize patterns and make predictions based on the input features is known as .....',o:['Data acquisition','Model training','Model testing','Model deployment'],a:1,
+ ex:'الـ model training هي مرحلة التعلم اللي الموديل بيلقط فيها الأنماط من الـ input features. الـ testing بتيجي بعدها عشان نقيس.'},
+{n:24,t:'eval',q:'In a binary classification problem, what is the meaning of a false positive?',o:['The model correctly predicts the negative class.','The model incorrectly predicts the positive class when it is actually negative.','The model correctly predicts the positive class.','The model incorrectly predicts the negative class when it is actually positive.'],a:1,
+ ex:'الـ false positive هو إنذار كاذب: الموديل قال Positive، والحالة في الحقيقة Negative.'},
+{n:25,t:'ml',q:'Predicting whether an email is spam or not spam, which type of ML problem is this?',o:['Regression','Classification','Clustering','Reinforcement learning'],a:1,
+ ex:'spam ولا مش spam فئتين (classes)، والموديل بيختار واحدة فيهم. ده classification.'},
+{n:26,t:'ml',q:'Which of the following scenarios best fits unsupervised learning?',o:['Predicting future stock prices','Predicting student grades','Grouping customers by purchasing behavior','Detecting the sentiment of product reviews'],a:2,
+ ex:'unsupervised يعني مفيش labels، والموديل بيلاقي مجموعات لوحده. تجميع العملاء حسب سلوك الشراء ده clustering.'},
+{n:27,t:'ml',q:'Which of the following is an example of a regression problem?',o:['Detecting whether a tumor is malignant or benign','Sorting emails into folders','Classifying handwritten digits (0-9)','Predicting tomorrow’s temperature'],a:3,
+ ex:'الحرارة رقم متصل، فالتوقع بتاعها regression. الباقي كلهم classification لأن الناتج فئة مش رقم.'},
+{n:28,t:'ml',q:'Which of the following is a categorical feature?',o:['Age','Height','Gender','Temperature'],a:2,
+ ex:'الـ categorical يعني قيم فئات مش أرقام قياس. Gender فيها فئات، أما Age وHeight وTemperature أرقام.'},
+{n:29,t:'ml',f:1,q:'A feature that can take an infinite number of possible values within a range is called ______.',o:['Discrete','Continuous','Nominal',null],a:1,
+ ex:'الـ continuous بياخد عدد لا نهائي من القيم داخل مدى، زي الطول. الـ discrete قيم معدودة، زي عدد الأولاد.'},
+{n:30,t:'ml',f:1,q:'The feature “Customer satisfaction rating: 1-3” is best classified as ______ feature.',o:['Discrete','Continuous','Nominal',null],a:-1,note:SEEN34,
+ ex:'الـ rating من 1 لـ 3 فيه ترتيب (1 أقل من 2 أقل من 3)، فده ordinal. نفس السؤال موجود كامل في سؤال 34.'},
+{n:31,t:'ml',q:'______ learning is a type of machine learning in which the agent interacts with an environment and learns through feedback (rewards or penalties)?',o:['Supervised','Unsupervised','Reinforcement','Semi-supervised'],a:2,
+ ex:'الـ reinforcement learning بيتعلم من الـ rewards والـ penalties اللي بياخدها من التفاعل مع البيئة.'},
+{n:32,t:'ml',q:'Overfitting occurs when a model performs .....',o:['Well on both training and testing','Well on training data but poorly on test','Poorly on both training and testing','Poorly on training data but well on test'],a:1,
+ ex:'الـ overfitting يعني الموديل حفظ الـ training data، فأداؤه كويس عليها وضعيف على الـ test data الجديدة.'},
+{n:34,t:'ml',q:'The feature “Customer satisfaction rating: 1-3” is best classified as ______ feature.',o:['Discrete','Continuous','Nominal','Ordinal'],a:3,
+ ex:'الـ rating من 1 لـ 3 فيه ترتيب، فده ordinal. مش nominal لأن الترتيب مهم، ومش continuous لأن القيم محدودة.'},
+{n:35,t:'ml',q:'______ learning is a type of machine learning in which the agent interacts with an environment and learns through feedback (rewards or penalties)?',o:['Supervised','Unsupervised','Reinforcement','Semi-supervised'],a:2,
+ ex:'نفس سؤال 31: التعلم من الـ rewards والـ penalties عن طريق التفاعل مع البيئة = reinforcement.'},
+{n:36,t:'ml',q:'Overfitting occurs when a model performs .....',o:['Well on both training and testing','Well on training data but poorly on test','Poorly on both training and testing','Poorly on training data but well on test'],a:1,
+ ex:'نفس سؤال 32: الـ overfitting يعني كويس على الـ training وضعيف على الـ test.'},
+{n:37,t:'knn',pre:PRE37,q:'What is the Euclidean distance between Student S (8, 3.2) and (2, 2.4)?',o:['√(36 + 0.64)','√(36 + 0.16)','√(64 + 0.64)','√(64 + 0.16)'],a:0,
+ ex:'المسافة الإقليدية = √((فرق الـ Study Hours)² + (فرق الـ GPA)²). هنا √((8−2)² + (3.2−2.4)²) = √(36 + 0.64).'},
+{n:38,t:'knn',q:'What is the distance between Student S (8, 3.2) and (6, 3.0)?',o:['√(2 + 0.04)','√(4 + 0.16)','√(4 + 0.04)','√(2 + 0.16)'],a:2,
+ ex:'√((8−6)² + (3.2−3.0)²) = √(4 + 0.04).'},
+{n:39,t:'knn',q:'What is the distance between Student S (8, 3.2) and (10, 3.6)?',o:['√(4 + 0.04)','√(4 + 0.16)','√(2 + 0.16)','√(2 + 0.04)'],a:1,
+ ex:'√((8−10)² + (3.2−3.6)²) = √(4 + 0.16).'},
+{n:40,t:'knn',q:'What is the distance between Student S (8, 3.2) and (9, 2.8)?',o:['√(0 + 0.04)','√(1 + 0.04)','√(0 + 0.16)','√(1 + 0.16)'],a:3,
+ ex:'√((8−9)² + (3.2−2.8)²) = √(1 + 0.16).'},
+{n:41,t:'knn',q:'Using K = 1, what grade will Student S be predicted to get?',o:['A','B','C','No prediction'],a:0,
+ ex:'المسافات تقريباً: (2, 2.4) ≈ 6.05، (6, 3.0) ≈ 2.01، (10, 3.6) ≈ 2.04، (9, 2.8) ≈ 1.08، (7, 3.3) ≈ 1.00. أقرب واحد هو (7, 3.3) وgrade بتاعه A. K=1 يعني ناخد أقرب جار واحد بس.'},
+{n:42,t:'knn',q:'Using K = 3, what grade will Student S be predicted to get?',o:['A','B','C','No prediction'],a:1,
+ ex:'أقرب 3 جيران: (7, 3.3) A، و(9, 2.8) B، و(6, 3.0) B. التصويت: B اتنين مقابل A واحد، فالنتيجة B.'},
+{n:43,t:'eval',q:'What is the formula to calculate Precision?',o:['TP / (TP + FP)','TP / (TP + FN)','TN / (TN + FP)','(TP + TN) / (TP + FP + FN + TN)'],a:0,
+ ex:'الـ Precision = من اللي الموديل قال عليه Positive، كام منهم Positive فعلاً.'},
+{n:44,t:'eval',q:'What is the formula to calculate Recall?',o:['TP / (TP + FP)','TP / (TP + FN)','TN / (TN + FP)','(TP + TN) / (TP + FP + FN + TN)'],a:1,
+ ex:'الـ Recall = من كل الـ Positive الحقيقية، الموديل جاب كام منهم.'},
+{n:45,t:'eval',q:'The false positive (FP) value is the number of cases where the model predicts ______ and the actual is ______.',o:['Negative, Negative','Negative, Positive','Positive, Positive','Positive, Negative'],a:3,
+ ex:'الـ false positive: الموديل قال Positive (predicts) والحقيقة Negative (actual). بالترتيب: Positive, Negative.'},
+{n:46,t:'eval',tb:CM,q:'Suppose we have a dataset of tumor samples, where benign is the negative class and malignant is the positive class. After training the model, we use it to make predictions on a test set of 30 tumor samples. The confusion matrix for the predictions is as follows. The false negative value is ______.',o:['8','3','2','17'],a:2,
+ ex:'الـ false negative: الحقيقة Malignant (positive) والموديل قال Benign. في الـ matrix ده الخانة (صف Malignant، عمود Benign) = 2. من الـ matrix: TP=8، FN=2، FP=3، TN=17.'}
+];
+
+
+var QS={}; Q.forEach(function(q){QS[q.n]=q;});
+var TOTAL=Q.length;
+var st={};
+var showAll=false, topic='all';
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function ansHTML(q){
+  if(q.a>=0) return 'الإجابة الصح: <span class="en" dir="ltr">'+L[q.a]+'. '+esc(q.o[q.a])+'</span>';
+  return q.note;
+}
+
+function build(q){
+  var el=document.createElement('article');
+  el.className='q'; el.id='q'+q.n; el.dataset.n=q.n; el.dataset.t=q.t;
+  el.dataset.s=(q.q+' '+q.o.filter(Boolean).join(' ')+' '+q.ex+' '+TOPICS[q.t]+' q'+q.n).toLowerCase();
+  var h='<div class="qhead"><span class="qno">Q'+q.n+'</span><span class="tag" dir="ltr">'+esc(TOPICS[q.t])+'</span>'+(q.f?'<span class="flag">السؤال ناقص في الصورة</span>':'')+'</div>';
+  h+='<div class="qbody">'+(q.pre||'')+'<p class="qtext">'+esc(q.q)+'</p>'+(q.tb||'')+'<div class="opts">';
+  q.o.forEach(function(t,i){
+    if(t===null){ h+='<div class="opt missing"><span class="bub">'+L[i]+'</span><span>['+MISS+']</span></div>'; return; }
+    h+='<button type="button" class="opt" data-i="'+i+'"'+(q.a===i?' data-ok="1"':'')+'><span class="bub">'+L[i]+'</span><span class="otext">'+esc(t)+'</span></button>';
+  });
+  h+='</div></div>';
+  h+='<div class="result" hidden><p class="verdict"></p><p class="ans"></p><p class="ex">'+esc(q.ex)+'</p><button type="button" class="again" hidden>حاول تاني</button></div>';
+  el.innerHTML=h;
+  return el;
+}
+
+function paint(n){
+  var q=QS[n], el=document.getElementById('q'+n), sel=st[n], on=showAll;
+  el.querySelectorAll('.opt[data-i]').forEach(function(b){
+    var k=+b.dataset.i;
+    b.classList.remove('is-right','is-wrong');
+    b.disabled = on || sel!==undefined;
+    if(sel!==undefined && q.a>=0){
+      if(k===q.a) b.classList.add('is-right');
+      else if(k===sel) b.classList.add('is-wrong');
+    }
+  });
+  var r=el.querySelector('.result'), v=r.querySelector('.verdict');
+  var show = on || sel!==undefined;
+  r.hidden=!show;
+  if(show){
+    r.querySelector('.ans').innerHTML=ansHTML(q);
+    if(sel!==undefined && q.a>=0){
+      v.className='verdict '+(sel===q.a?'good':'bad');
+      v.textContent=sel===q.a?'صح':'غلط';
+    } else { v.className='verdict'; v.textContent=''; }
+  }
+  r.querySelector('.again').hidden = sel===undefined;
+}
+
+function pick(n,i){
+  if(showAll || st[n]!==undefined) return;
+  st[n]=i; paint(n); update();
+}
+
+function update(){
+  var ids=Object.keys(st), c=0, w=0;
+  ids.forEach(function(k){ var q=QS[k]; if(q.a>=0){ if(st[k]===q.a) c++; else w++; } });
+  $('#prog').style.width=(ids.length/TOTAL*100)+'%';
+  $('#pn').textContent=ids.length;
+  $('#pt').textContent=TOTAL;
+  $('#sc').textContent=c;
+  $('#wr').textContent=w;
+}
+
+function applyFilter(){
+  var term=$('#search').value.trim().toLowerCase();
+  var vis=0;
+  document.querySelectorAll('#list .q').forEach(function(el){
+    var ok=(topic==='all'||el.dataset.t===topic)&&(!term||el.dataset.s.indexOf(term)!==-1);
+    el.hidden=!ok; if(ok) vis++;
+  });
+  $('#empty').hidden = vis>0;
+  $('#cnt').textContent=vis;
+}
+
+function init(){
+  var list=$('#list');
+  Q.forEach(function(q){ list.appendChild(build(q)); });
+  list.addEventListener('click',function(e){
+    var again=e.target.closest('.again');
+    if(again){ var n=+again.closest('.q').dataset.n; delete st[n]; paint(n); update(); return; }
+    var b=e.target.closest('.opt[data-i]');
+    if(b){ pick(+b.closest('.q').dataset.n, +b.dataset.i); }
+  });
+  var chips=$('#chips');
+  var keys=['all'].concat(Object.keys(TOPICS));
+  keys.forEach(function(k){
+    var cnt = k==='all'? TOTAL : Q.filter(function(q){return q.t===k;}).length;
+    var c=document.createElement('button');
+    c.type='button'; c.className='chip'; c.dataset.k=k;
+    c.setAttribute('aria-pressed', k==='all'?'true':'false');
+    c.innerHTML=(k==='all'?'All':TOPICS[k])+'<small>'+cnt+'</small>';
+    c.addEventListener('click',function(){
+      topic=k;
+      chips.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x===c?'true':'false'); });
+      applyFilter();
+    });
+    chips.appendChild(c);
+  });
+  $('#search').addEventListener('input',applyFilter);
+  $('#sw').addEventListener('click',function(){
+    showAll=!showAll;
+    $('#sw').setAttribute('aria-checked', showAll?'true':'false');
+    document.documentElement.classList.toggle('show-all', showAll);
+    $('#hint').textContent = showAll ? 'الإجابات كلها ظاهرة. اقفل الزرار عشان ترجع للمذاكرة بالاختيار.' : 'الوضع الافتراضي: الإجابات مخفية. اضغط على اختيار عشان تعرف هل صح ولا غلط.';
+    Object.keys(QS).forEach(paint);
+  });
+  $('#reset').addEventListener('click',function(){
+    Object.keys(st).forEach(function(k){ delete st[k]; });
+    Object.keys(QS).forEach(paint); update();
+  });
+  update(); applyFilter();
+}
+init();
+</script>
+</body>
+</html>
